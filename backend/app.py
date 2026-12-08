@@ -19,7 +19,8 @@ OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
 if not OPENROUTER_API_KEY:
     raise RuntimeError(
-        "OPENROUTER_API_KEY is missing. Check backend/.env"
+        "OPENROUTER_API_KEY is missing. Set it in backend/.env "
+        "or your hosting provider's environment variables."
     )
 
 MODEL_NAME = "openrouter/free"
@@ -28,7 +29,7 @@ client = OpenAI(
     base_url="https://openrouter.ai/api/v1",
     api_key=OPENROUTER_API_KEY,
     default_headers={
-        "HTTP-Referer": "http://localhost:5173",
+        "HTTP-Referer": "https://ajai-portfolio-mu.vercel.app",
         "X-Title": "AJAI Portfolio AI"
     }
 )
@@ -46,7 +47,8 @@ CORS(
         r"/*": {
             "origins": [
                 "http://localhost:5173",
-                "http://127.0.0.1:5173"
+                "http://127.0.0.1:5173",
+                "https://ajai-portfolio-mu.vercel.app"
             ]
         }
     }
@@ -283,7 +285,7 @@ def chat():
 
 if __name__ == "__main__":
     app.run(
-        host="127.0.0.1",
-        port=5000,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
         debug=False
     )
